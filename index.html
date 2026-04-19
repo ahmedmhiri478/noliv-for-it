@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed Mhiri — noliv for IT · Full-Stack & Embedded Developer</title>
+<meta name="description" content="Full-Stack Web, Mobile, Desktop, IoT & Firmware developer based in Sfax, Tunisia. Available for freelance projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --blue:#0ea5e9;--blue-d:#0284c7;--blue-g:rgba(14,165,233,0.12);
+  --dark:#060d1a;--dark2:#0b1628;--dark3:#101f35;--dark4:#162540;
+  --text:#e2eaf5;--muted:#6b84a3;--white:#fff;
+  --border:rgba(14,165,233,0.18);--border-h:rgba(14,165,233,0.5);
+  --card:#0d1b2e;
+  --mono:'JetBrains Mono',monospace;
+  --sans:'Syne',sans-serif;
+  --green:#22c55e;--amber:#f59e0b;
+}
+html{scroll-behavior:smooth}
+body{background:var(--dark);color:var(--text);font-family:var(--sans);overflow-x:hidden}
+
+/* GRID BG */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:linear-gradient(rgba(14,165,233,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(14,165,233,0.025) 1px,transparent 1px);
+  background-size:44px 44px;pointer-events:none;z-index:0;
+}
+
+/* CURSOR */
+.c-dot,.c-ring{position:fixed;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
+.c-dot{width:7px;height:7px;background:var(--blue)}
+.c-ring{width:30px;height:30px;border:1px solid rgba(14,165,233,0.5);transition:all .15s ease}
+
+.wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:0 28px 100px}
+
+/* ── NAV ── */
+nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 0;border-bottom:1px solid var(--border);
+  position:sticky;top:0;background:rgba(6,13,26,.9);
+  backdrop-filter:blur(16px);z-index:100;margin:0 -28px;padding:22px 28px;
+}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{
+  width:34px;height:34px;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:13px;font-weight:500;color:var(--blue);
+  position:relative;overflow:hidden;
+}
+.logo-icon::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--blue-g),transparent);
+}
+.logo-text{font-family:var(--mono);font-size:14px;letter-spacing:2px}
+.logo-text span{color:var(--blue)}
+.logo-sub{font-family:var(--mono);font-size:9px;letter-spacing:3px;color:var(--muted);margin-top:1px}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{
+  font-family:var(--mono);font-size:10px;letter-spacing:2px;
+  color:var(--muted);text-decoration:none;text-transform:uppercase;
+  transition:color .2s;cursor:pointer;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;
+  background:var(--blue);transition:width .3s;
+}
+.nav-links a:hover{color:var(--blue)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{
+  font-family:var(--mono);font-size:10px;letter-spacing:1.5px;
+  background:var(--blue);color:#fff;border:none;
+  padding:9px 20px;cursor:pointer;transition:all .2s;text-transform:uppercase;
+}
+.nav-cta:hover{background:var(--blue-d)}
+.hamburger{display:none;background:none;border:1px solid var(--border);color:var(--muted);padding:8px 12px;cursor:pointer;font-size:16px}
+.mobile-menu{
+  display:none;position:fixed;inset:0;background:rgba(6,13,26,.98);
+  z-index:200;flex-direction:column;align-items:center;justify-content:center;gap:32px;
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:var(--mono);font-size:16px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;cursor:pointer;transition:color .2s}
+.mobile-menu a:hover{color:var(--blue)}
+.mobile-close{position:absolute;top:24px;right:28px;background:none;border:none;color:var(--muted);font-size:24px;cursor:pointer}
+
+/* ── HERO ── */
+.hero{padding:80px 0 64px;display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:10px;letter-spacing:2px;
+  color:var(--green);background:rgba(34,197,94,.08);
+  border:1px solid rgba(34,197,94,.25);padding:6px 14px;margin-bottom:28px;
+}
+.pulse{width:6px;height:6px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}
+.hero h1{font-size:clamp(3rem,6.5vw,5rem);font-weight:800;line-height:1;letter-spacing:-2px;margin-bottom:20px}
+.h1-outline{color:transparent;-webkit-text-stroke:1.5px var(--blue)}
+.h1-solid{color:var(--text)}
+.hero-desc{
+  font-family:var(--mono);font-size:12.5px;color:var(--muted);
+  line-height:1.9;max-width:480px;margin-bottom:36px;
+}
+.hero-desc .hl{color:var(--blue)}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:40px}
+.btn-p{
+  font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  background:var(--blue);color:#fff;border:none;padding:14px 32px;
+  cursor:pointer;transition:all .25s;position:relative;overflow:hidden;
+}
+.btn-p::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);
+  transform:translateX(-100%);transition:transform .6s;
+}
+.btn-p:hover::before{transform:translateX(100%)}
+.btn-p:hover{background:var(--blue-d);transform:translateY(-2px)}
+.btn-s{
+  font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  background:transparent;color:var(--blue);border:1px solid var(--border-h);
+  padding:14px 32px;cursor:pointer;transition:all .25s;
+}
+.btn-s:hover{background:var(--blue-g);transform:translateY(-2px)}
+.hero-tags{display:flex;gap:6px;flex-wrap:wrap}
+.htag{
+  font-family:var(--mono);font-size:9px;letter-spacing:1.5px;
+  color:var(--muted);border:1px solid var(--border);padding:4px 10px;text-transform:uppercase;
+}
+
+/* Hero visual */
+.hero-visual{display:flex;flex-direction:column;align-items:center;gap:16px}
+.avatar-wrap{
+  width:160px;height:160px;border:1px solid var(--border);
+  position:relative;display:flex;align-items:center;justify-content:center;
+}
+.avatar-inner{
+  width:140px;height:140px;
+  background:linear-gradient(135deg,var(--dark3),var(--dark4));
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:52px;font-weight:800;color:var(--blue);
+  font-family:var(--mono);letter-spacing:-2px;
+}
+.avatar-wrap::before,.avatar-wrap::after{
+  content:'';position:absolute;border:1px solid var(--border);
+  animation:orbit 8s linear infinite;
+}
+.avatar-wrap::before{width:185px;height:185px;border-radius:50%;border-style:dashed;opacity:.3}
+.avatar-wrap::after{width:210px;height:210px;border-radius:50%;border-style:dashed;opacity:.15;animation-direction:reverse;animation-duration:12s}
+@keyframes orbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.status-box{
+  font-family:var(--mono);font-size:10px;letter-spacing:1.5px;
+  color:var(--green);background:rgba(34,197,94,.08);
+  border:1px solid rgba(34,197,94,.2);padding:6px 16px;text-align:center;
+}
+
+/* ── STATS ── */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:var(--border);border:1px solid var(--border);
+  margin:0 0 60px;
+}
+.stat{background:var(--dark);padding:22px 12px;text-align:center}
+.stat-n{font-size:28px;font-weight:800;color:var(--blue);font-family:var(--mono);line-height:1}
+.stat-l{font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-top:6px;font-family:var(--mono)}
+
+/* ── SECTION LABEL ── */
+.sec{display:flex;align-items:center;gap:14px;margin-bottom:32px}
+.sec .line{flex:1;height:1px;background:var(--border)}
+.sec span{font-family:var(--mono);font-size:10px;letter-spacing:3px;color:var(--muted);white-space:nowrap;text-transform:uppercase}
+
+/* ── SERVICES ── */
+.srv-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:60px;
+}
+.srv{
+  background:var(--card);padding:32px 26px;
+  transition:background .25s;cursor:default;position:relative;overflow:hidden;
+}
+.srv-line{
+  position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--blue),transparent);
+  transform:scaleX(0);transform-origin:left;transition:transform .4s;
+}
+.srv:hover{background:var(--dark3)}
+.srv:hover .srv-line{transform:scaleX(1)}
+.srv-num{font-family:var(--mono);font-size:10px;color:var(--blue);margin-bottom:20px;letter-spacing:2px}
+.srv-title{font-size:16px;font-weight:700;color:var(--text);margin-bottom:10px}
+.srv-desc{font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1.8;margin-bottom:16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{
+  font-family:var(--mono);font-size:9px;letter-spacing:1px;
+  color:var(--blue);background:var(--blue-g);
+  border:1px solid var(--border);padding:3px 9px;text-transform:uppercase;
+}
+
+/* ── PROJECTS ── */
+.proj-list{display:flex;flex-direction:column;gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:60px}
+.proj{
+  background:var(--card);padding:28px 32px;
+  display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start;
+  transition:background .2s;
+}
+.proj:hover{background:var(--dark3)}
+.proj-top{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.proj-i{font-family:var(--mono);font-size:10px;color:var(--muted);opacity:.5}
+.proj-name{font-size:15px;font-weight:700;color:var(--text)}
+.proj-desc{font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1.75;margin-bottom:14px}
+.stack{display:flex;flex-wrap:wrap;gap:6px}
+.st{font-family:var(--mono);font-size:9px;letter-spacing:1px;color:var(--muted);border:1px solid var(--border);padding:2px 8px}
+.badge{font-family:var(--mono);font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:5px 11px;white-space:nowrap;align-self:start}
+.b-done{color:var(--green);border:1px solid rgba(34,197,94,.3);background:rgba(34,197,94,.07)}
+.b-wip{color:var(--amber);border:1px solid rgba(245,158,11,.3);background:rgba(245,158,11,.07)}
+.b-pub{color:var(--blue);border:1px solid var(--border);background:var(--blue-g)}
+
+/* ── SKILLS ── */
+.skill-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
+  gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:60px;
+}
+.skill{background:var(--card);padding:18px 14px;text-align:center;transition:background .2s}
+.skill:hover{background:var(--dark3)}
+.sk-name{font-family:var(--mono);font-size:10px;color:var(--text);margin-bottom:8px}
+.sk-bar{height:2px;background:var(--dark4)}
+.sk-fill{height:100%;background:linear-gradient(90deg,var(--blue),rgba(14,165,233,.4));width:0;transition:width 1s cubic-bezier(.22,1,.36,1)}
+.sk-pct{font-family:var(--mono);font-size:8px;color:var(--muted);margin-top:5px}
+
+/* ── TERMINAL CONTACT ── */
+.terminal{background:#000;border:1px solid var(--border);margin-bottom:32px}
+.term-bar{
+  background:#0a0a0a;padding:12px 18px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:8px;
+}
+.td{width:11px;height:11px;border-radius:50%}
+.term-title{font-family:var(--mono);font-size:10px;color:#444;margin-left:8px}
+.term-body{padding:28px 24px}
+.tl{font-family:var(--mono);font-size:12px;line-height:2.1}
+.pr{color:var(--blue)}
+.cm{color:var(--text)}
+.ot{color:var(--muted)}
+.vl{color:var(--amber)}
+.lk{color:var(--blue);cursor:pointer;transition:opacity .2s}
+.lk:hover{opacity:.7;text-decoration:underline}
+.gc{color:var(--green)}
+.cur{display:inline-block;width:9px;height:15px;background:var(--blue);animation:bl 1s infinite;vertical-align:middle}
+@keyframes bl{0%,100%{opacity:1}50%{opacity:0}}
+
+/* ── SOCIAL ROW ── */
+.social{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:60px}
+.soc{
+  font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--muted);border:1px solid var(--border);
+  padding:11px 20px;cursor:pointer;transition:all .2s;
+  text-decoration:none;display:inline-flex;align-items:center;gap:10px;
+}
+.soc:hover{color:var(--blue);border-color:var(--border-h);background:var(--blue-g);transform:translateY(-2px)}
+.soc svg{width:14px;height:14px;fill:currentColor}
+
+/* ── FOOTER ── */
+footer{
+  border-top:1px solid var(--border);padding:28px 0;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+}
+.ft-l{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:1px}
+.ft-r{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:1px}
+.ft-r span{color:var(--blue)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr;gap:32px}
+  .hero-visual{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:block}
+  .proj{grid-template-columns:1fr}
+  h1{font-size:2.8rem!important;letter-spacing:-1px!important}
+}
+@media(max-width:480px){
+  .srv-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="c-dot" id="cd"></div>
+<div class="c-ring" id="cr"></div>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mob">
+  <button class="mobile-close" onclick="closeMob()">✕</button>
+  <a onclick="scrollTo2('services');closeMob()">Services</a>
+  <a onclick="scrollTo2('stack');closeMob()">Stack</a>
+  <a onclick="scrollTo2('projects');closeMob()">Projects</a>
+  <a onclick="scrollTo2('contact');closeMob()">Contact</a>
+</div>
+
+<div class="wrap">
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">AM</div>
+    <div>
+      <div class="logo-text">noliv<span>.</span>IT</div>
+      <div class="logo-sub">Ahmed Mhiri</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a onclick="scrollTo2('services')">Services</a>
+    <a onclick="scrollTo2('stack')">Stack</a>
+    <a onclick="scrollTo2('projects')">Projects</a>
+    <a onclick="scrollTo2('contact')">Contact</a>
+    <button class="nav-cta" onclick="scrollTo2('contact')">Hire me</button>
+  </div>
+  <button class="hamburger" onclick="document.getElementById('mob').classList.add('open')">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding-top:80px">
+  <div>
+    <div class="hero-badge"><span class="pulse"></span>Open to freelance · Remote OK</div>
+    <h1>
+      <div class="h1-solid">Ahmed</div>
+      <div class="h1-outline">Mhiri</div>
+      <div class="h1-solid" style="font-size:.55em;letter-spacing:0;font-weight:600;color:var(--muted);margin-top:8px">Developer &amp; Engineer</div>
+    </h1>
+    <p class="hero-desc" style="margin-top:20px">
+      Web · Mobile · Desktop · IoT · Firmware<br>
+      Étudiant @ <span class="hl">ISET Sfax</span> · Basé à <span class="hl">Sfax, Tunisie</span><br>
+      Je construis des solutions qui tournent partout —<br>du browser au microcontrôleur.
+    </p>
+    <div class="cta-row">
+      <button class="btn-p" onclick="scrollTo2('contact')">Me contacter</button>
+      <button class="btn-s" onclick="scrollTo2('projects')">Voir les projets</button>
+    </div>
+    <div class="hero-tags">
+      <span class="htag">Web</span>
+      <span class="htag">Mobile</span>
+      <span class="htag">Desktop</span>
+      <span class="htag">IoT</span>
+      <span class="htag">Firmware</span>
+      <span class="htag">Freelance</span>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="avatar-wrap">
+      <div class="avatar-inner">AM</div>
+    </div>
+    <div class="status-box">● AVAILABLE FOR WORK</div>
+    <div style="font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:2px;text-align:center">SFAX · TUNISIA</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-n">5</div><div class="stat-l">Domaines</div></div>
+  <div class="stat"><div class="stat-n">∞</div><div class="stat-l">Curiosité</div></div>
+  <div class="stat"><div class="stat-n">24/7</div><div class="stat-l">Disponible</div></div>
+  <div class="stat"><div class="stat-n">TN</div><div class="stat-l">Remote OK</div></div>
+</div>
+
+<!-- SERVICES -->
+<div class="sec" id="services"><div class="line"></div><span>// services</span><div class="line"></div></div>
+<div class="srv-grid">
+  <div class="srv">
+    <div class="srv-line"></div>
+    <div class="srv-num">01 · WEB</div>
+    <div class="srv-title">Web Development</div>
+    <div class="srv-desc">Applications web full-stack modernes. Landing pages, dashboards, e-commerce, APIs REST, bases de données.</div>
+    <div class="tags"><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span><span class="tag">PostgreSQL</span></div>
+  </div>
+  <div class="srv">
+    <div class="srv-line"></div>
+    <div class="srv-num">02 · MOBILE</div>
+    <div class="srv-title">Mobile Apps</div>
+    <div class="srv-desc">Applications iOS & Android cross-platform. UX native, une seule codebase, déploiement sur les deux stores.</div>
+    <div class="tags"><span class="tag">React Native</span><span class="tag">Flutter</span><span class="tag">Expo</span></div>
+  </div>
+  <div class="srv">
+    <div class="srv-line"></div>
+    <div class="srv-num">03 · DESKTOP</div>
+    <div class="srv-title">Desktop Apps</div>
+    <div class="srv-desc">Logiciels desktop cross-platform. Windows, macOS, Linux. Légères et performantes avec Tauri ou Electron.</div>
+    <div class="tags"><span class="tag">Tauri</span><span class="tag">Electron</span><span class="tag">C++</span><span class="tag">Rust</span></div>
+  </div>
+  <div class="srv">
+    <div class="srv-line"></div>
+    <div class="srv-num">04 · IOT</div>
+    <div class="srv-title">IoT & Embarqué</div>
+    <div class="srv-desc">Systèmes connectés, capteurs, MQTT, dashboards temps réel, edge computing, protocoles industriels.</div>
+    <div class="tags"><span class="tag">ESP32</span><span class="tag">Arduino</span><span class="tag">MQTT</span><span class="tag">InfluxDB</span></div>
+  </div>
+  <div class="srv">
+    <div class="srv-line"></div>
+    <div class="srv-num">05 · FIRMWARE</div>
+    <div class="srv-title">Firmware</div>
+    <div class="srv-desc">Programmation bare-metal, RTOS, bootloaders, drivers hardware, protocoles sur mesure, optimisation.</div>
+    <div class="tags"><span class="tag">C/C++</span><span class="tag">STM32</span><span class="tag">FreeRTOS</span><span class="tag">HAL</span></div>
+  </div>
+</div>
+
+<!-- TECH STACK -->
+<div class="sec" id="stack"><div class="line"></div><span>// tech stack</span><div class="line"></div></div>
+<div class="skill-grid" id="sg"></div>
+
+<!-- PROJECTS -->
+<div class="sec" id="projects"><div class="line"></div><span>// projets sélectionnés</span><div class="line"></div></div>
+<div class="proj-list">
+  <div class="proj">
+    <div>
+      <div class="proj-top"><span class="proj-i">01</span><span class="proj-name">Espoir Déco — Event Planning Platform</span></div>
+      <div class="proj-desc">Site web full-stack pour une agence événementielle à Sfax. Dashboard admin sécurisé, upload d'images vers Cloudinary, gestion des demandes clients en temps réel, galerie dynamique depuis MongoDB.</div>
+      <div class="stack"><span class="st">Next.js 14</span><span class="st">MongoDB Atlas</span><span class="st">Cloudinary</span><span class="st">NextAuth</span><span class="st">Docker</span><span class="st">Tailwind CSS</span><span class="st">Framer Motion</span></div>
+    </div>
+    <span class="badge b-done">Livré</span>
+  </div>
+  <div class="proj">
+    <div>
+      <div class="proj-top"><span class="proj-i">02</span><span class="proj-name">IoT Sensor Network Dashboard</span></div>
+      <div class="proj-desc">Réseau de capteurs ESP32 avec broker MQTT, dashboard web temps réel, système d'alertes, logging cloud et visualisation des données historiques.</div>
+      <div class="stack"><span class="st">ESP32</span><span class="st">MQTT</span><span class="st">React</span><span class="st">Node.js</span><span class="st">InfluxDB</span><span class="st">Grafana</span></div>
+    </div>
+    <span class="badge b-wip">En cours</span>
+  </div>
+  <div class="proj">
+    <div>
+      <div class="proj-top"><span class="proj-i">03</span><span class="proj-name">Cross-Platform Desktop App</span></div>
+      <div class="proj-desc">Application desktop offline-first avec Tauri + React. Gestion locale de données, synchronisation cloud optionnelle. Compatible Windows, macOS et Linux.</div>
+      <div class="stack"><span class="st">Tauri</span><span class="st">React</span><span class="st">Rust</span><span class="st">SQLite</span><span class="st">TypeScript</span></div>
+    </div>
+    <span class="badge b-wip">En cours</span>
+  </div>
+  <div class="proj">
+    <div>
+      <div class="proj-top"><span class="proj-i">04</span><span class="proj-name">STM32 Firmware Library</span></div>
+      <div class="proj-desc">Librairie firmware réutilisable pour STM32. Abstraction HAL, protocole UART custom, bootloader avec support OTA, gestion des interruptions.</div>
+      <div class="stack"><span class="st">C/C++</span><span class="st">STM32</span><span class="st">FreeRTOS</span><span class="st">HAL</span><span class="st">GDB</span></div>
+    </div>
+    <span class="badge b-pub">Open Source</span>
+  </div>
+</div>
+
+<!-- CONTACT TERMINAL -->
+<div class="sec" id="contact"><div class="line"></div><span>// contact</span><div class="line"></div></div>
+<div class="terminal">
+  <div class="term-bar">
+    <div class="td" style="background:#ff5f57"></div>
+    <div class="td" style="background:#febc2e"></div>
+    <div class="td" style="background:#28c840"></div>
+    <span class="term-title">ahmed@noliv-IT — bash</span>
+  </div>
+  <div class="term-body">
+    <div class="tl"><span class="pr">~/ahmed</span> <span class="cm">cat about.json</span></div>
+    <div class="tl"><span class="ot">{</span></div>
+    <div class="tl"><span class="ot">&nbsp;&nbsp;"name":&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="vl">"Ahmed Mhiri"</span><span class="ot">,</span></div>
+    <div class="tl"><span class="ot">&nbsp;&nbsp;"alias":&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="vl">"noliv"</span><span class="ot">,</span></div>
+    <div class="tl"><span class="ot">&nbsp;&nbsp;"role":&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="vl">"Full-Stack &amp; Embedded Developer"</span><span class="ot">,</span></div>
+    <div class="tl"><span class="ot">&nbsp;&nbsp;"location":&nbsp;</span><span class="vl">"Sfax, Tunisie 🇹🇳"</span><span class="ot">,</span></div>
+    <div class="tl"><span class="ot">&nbsp;&nbsp;"education":</span><span class="vl">"ISET Sfax"</span><span class="ot">,</span></div>
+    <div class="tl"><span class="ot">&nbsp;&nbsp;"available":</span><span class="gc">true</span><span class="ot">,</span></div>
+    <div class="tl"><span class="ot">&nbsp;&nbsp;"open_to":&nbsp;&nbsp;</span><span class="vl">["freelance","remote","stage","collaboration"]</span></div>
+    <div class="tl"><span class="ot">}</span></div>
+    <br>
+    <div class="tl"><span class="pr">~/ahmed</span> <span class="cm">cat contact.json</span></div>
+    <div class="tl"><span class="ot">{</span></div>
+    <div class="tl"><span class="ot">&nbsp;&nbsp;"email":&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="lk" onclick="window.location='mailto:mhiriahmed478@gmail.com'">"mhiriahmed478@gmail.com"</span><span class="ot">,</span></div>
+    <div class="tl"><span class="ot">&nbsp;&nbsp;"github":&nbsp;&nbsp;&nbsp;</span><span class="lk" onclick="window.open('https://github.com/ahmedmhiri478')">"github.com/ahmedmhiri478"</span><span class="ot">,</span></div>
+    <div class="tl"><span class="ot">&nbsp;&nbsp;"linkedin":</span><span class="lk" onclick="window.open('https://linkedin.com/in/ahmed-mhiri-560b76337')">"linkedin.com/in/ahmed-mhiri-560b76337"</span><span class="ot">,</span></div>
+    <div class="tl"><span class="ot">&nbsp;&nbsp;"instagram":</span><span class="lk" onclick="window.open('https://instagram.com/mhiriahmed478')">"@mhiriahmed478"</span></div>
+    <div class="tl"><span class="ot">}</span></div>
+    <br>
+    <div class="tl"><span class="pr">~/ahmed</span> <span class="cur"></span></div>
+  </div>
+</div>
+
+<!-- SOCIAL BUTTONS -->
+<div class="social">
+  <a class="soc" onclick="window.location='mailto:mhiriahmed478@gmail.com'">
+    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+    Email
+  </a>
+  <a class="soc" onclick="window.open('https://github.com/ahmedmhiri478')">
+    <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+    GitHub
+  </a>
+  <a class="soc" onclick="window.open('https://linkedin.com/in/ahmed-mhiri-560b76337')">
+    <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    LinkedIn
+  </a>
+  <a class="soc" onclick="window.open('https://instagram.com/mhiriahmed478')">
+    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+    Instagram
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-l">© 2026 Ahmed Mhiri · <span style="color:var(--blue)">noliv for IT</span></div>
+  <div class="ft-r">Built with <span>❤</span> in Sfax, Tunisia 🇹🇳</div>
+</footer>
+
+</div><!-- /wrap -->
+
+<script>
+// Scroll helper
+function scrollTo2(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
+function closeMob(){document.getElementById('mob').classList.remove('open')}
+
+// Custom cursor (desktop only)
+if(window.matchMedia('(pointer:fine)').matches){
+  const dot=document.getElementById('cd'),ring=document.getElementById('cr');
+  let mx=-100,my=-100,rx=-100,ry=-100;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+  document.querySelectorAll('a,button,[onclick]').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{ring.style.transform='translate(-50%,-50%) scale(2.2)';ring.style.borderColor='rgba(14,165,233,.8)'});
+    el.addEventListener('mouseleave',()=>{ring.style.transform='translate(-50%,-50%) scale(1)';ring.style.borderColor='rgba(14,165,233,.5)'});
+  });
+  (function anim(){
+    dot.style.left=mx+'px';dot.style.top=my+'px';
+    rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
+    ring.style.left=rx+'px';ring.style.top=ry+'px';
+    requestAnimationFrame(anim);
+  })();
+}
+
+// Skills
+const skills=[
+  {n:'JavaScript',p:88},{n:'TypeScript',p:80},{n:'React',p:85},{n:'Next.js',p:82},
+  {n:'Node.js',p:78},{n:'Python',p:70},{n:'C/C++',p:83},{n:'Rust',p:58},
+  {n:'Flutter',p:68},{n:'React Native',p:72},{n:'MongoDB',p:76},{n:'PostgreSQL',p:68},
+  {n:'Docker',p:72},{n:'Git',p:88},{n:'Linux',p:82},{n:'ESP32',p:85},
+  {n:'STM32',p:78},{n:'FreeRTOS',p:73},{n:'MQTT',p:80},{n:'Tailwind',p:85},
+];
+const sg=document.getElementById('sg');
+skills.forEach(s=>{
+  const d=document.createElement('div');
+  d.className='skill';
+  d.innerHTML=`<div class="sk-name">${s.n}</div><div class="sk-bar"><div class="sk-fill" data-w="${s.p}"></div></div><div class="sk-pct" id="sp-${s.n.replace(/[^a-z]/gi,'')}">${s.p}%</div>`;
+  sg.appendChild(d);
+});
+
+// Animate skill bars on scroll
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      document.querySelectorAll('.sk-fill').forEach(el=>{el.style.width=el.dataset.w+'%'});
+      io.disconnect();
+    }
+  });
+},{threshold:.2});
+io.observe(sg);
+
+// Typing effect in terminal
+const lines=document.querySelectorAll('.tl');
+lines.forEach((l,i)=>{l.style.opacity='0';setTimeout(()=>{l.style.opacity='1';l.style.transition='opacity .3s'},i*80+500)});
+</script>
+</body>
+</html>
